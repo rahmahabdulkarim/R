@@ -1,0 +1,5 @@
+outcome,model,maximum_pareto_k,count_above_0_5,count_above_0_7,count_above_1
+Goals scored,Poisson,0.2631073451362308,0,0,0
+Goals scored,Negative binomial,Inf,7600,7600,7600
+Goals conceded,Poisson,0.32265380938042215,0,0,0
+Goals conceded,Negative binomial,0.24894086595487197,0,0,0

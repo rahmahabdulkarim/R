@@ -1,0 +1,13 @@
+outcome,model,term,probability_increase,probability_decrease,probability_beneficial
+Goals scored,Poisson,Matches 1-3,0.449,0.551,0.449
+Goals scored,Poisson,Matches 4-6,0.12775,0.87225,0.12775
+Goals scored,Poisson,Matches 7-10,0.03225,0.96775,0.03225
+Goals scored,Negative binomial,Matches 1-3,0.25,0.75,0.25
+Goals scored,Negative binomial,Matches 4-6,0,1,0
+Goals scored,Negative binomial,Matches 7-10,0,1,0
+Goals conceded,Poisson,Matches 1-3,0.8695,0.1305,0.1305
+Goals conceded,Poisson,Matches 4-6,0.468875,0.531125,0.531125
+Goals conceded,Poisson,Matches 7-10,0.99825,0.00175,0.00175
+Goals conceded,Negative binomial,Matches 1-3,0.874125,0.125875,0.125875
+Goals conceded,Negative binomial,Matches 4-6,0.47325,0.52675,0.52675
+Goals conceded,Negative binomial,Matches 7-10,0.99525,0.00475,0.00475

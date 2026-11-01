@@ -28,3 +28,6 @@ outputs/models/*
 # Quarto/R Markdown generated support folders
 analysis/*_files/
 analysis/.quarto/
+
+
+Rplots.pdf

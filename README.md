@@ -1,72 +1,66 @@
 # Bayesian Analysis of Premier League Managerial Impact
 
-This project investigates how team performance changes during the early
-stages of a football manager's tenure, in other words, the 'New Manager Bounce'.
+This project tests the “new manager bounce”: whether Premier League teams improve during a manager’s first ten league matches.
 
-The analysis uses Premier League team-match data from the 2014/2015 through
-2023/2024 seasons and applies hierarchical Bayesian count models to estimate
-changes in attacking and defensive performance.
+Using 7,600 team-match observations from the 2014/15 through 2023/24 seasons, I fitted hierarchical Bayesian Poisson and negative-binomial models in R and Stan. The models estimate changes in goals scored and conceded while accounting for home advantage and variation across teams, opponents, and seasons.
 
-## Research Question
+## Approach
 
-How does a managerial change affect a team's goals scored, goals conceded,
-and expected points during the manager's first ten league matches?
-
-## Planned Modeling Approach
-
-The primary analysis will use hierarchical Bayesian Poisson and negative
-binomial models.
-
-The models will account for:
-
-- manager-tenure period;
-- home advantage;
-- team attacking or defensive strength;
-- opponent strength;
-- season-level variation;
-- uncertainty in all estimated effects.
-
-## Manager-Tenure Periods
-
-The first ten matches are divided into:
+Managerial tenure was divided into:
 
 - Matches 1–3
 - Matches 4–6
 - Matches 7–10
-- Established manager period: match 11 onward
+- Established tenure: match 11 onward
 
-## Current Progress
+The workflow includes data validation, prior and posterior predictive checks, convergence diagnostics, credible intervals, posterior probabilities, and comparison of Poisson and negative-binomial specifications.
 
-### Day 1 — Data preparation and validation
+## Findings
 
-- Restructured the repository
-- Added a reproducible R environment with `renv`
-- Converted date columns to proper R date objects
-- Validated required columns and data types
-- Checked missing values and duplicate observations
-- Validated manager-tenure dates
-- Confirmed manager-window definitions
-- Identified incomplete match pairs
-- Created model-ready result and tenure features
-- Generated validation summary tables
+The results do not support a consistent immediate “new manager bounce.” Under the hierarchical negative-binomial specification:
 
-## Data Quality Notes
+- Goals scored during matches 1–3 were estimated to be 2.2% lower than during established tenures, but the 95% credible interval included no difference.
+- Goals scored were approximately 5.1% lower during matches 4–6 and 8.0% lower during matches 7–10.
+- Goals conceded were approximately 11.0% higher during matches 7–10 (95% credible interval: 2.8%–19.4% higher).
 
-The dataset uses one team perspective per row.
-
-Most matches therefore appear twice:
-
-- once from the home team's perspective;
-- once from the away team's perspective.
-
-Some matches contain only one team-perspective record. These observations
-are retained in the primary team-level dataset and flagged so that later
-sensitivity analyses can be restricted to complete match pairs.
+The estimates suggest that performance was broadly unchanged immediately after an appointment and deteriorated later in the ten-match window. These are observational associations, not causal effects of changing managers.
 
 ## Repository Structure
 
 ```text
-data/raw_data/      Original input data
-data/processed_data/ Model-ready datasets
-outputs/       Generated figures, tables, and model objects
-scripts/        Original exploratory scripts
+scripts/
+├── 01_data_exploration.R
+├── 02_feature_engineering.R
+├── 03_bayesian_models.R
+└── 04_model_comparison.R
+
+outputs/
+├── figures/
+└── tables/
+```
+
+## Reproduce the Analysis
+
+Restore the recorded R environment and run the scripts in order:
+
+```r
+install.packages("renv")
+renv::restore()
+```
+
+```bash
+Rscript scripts/01_data_exploration.R
+Rscript scripts/02_feature_engineering.R
+Rscript scripts/03_bayesian_models.R
+Rscript scripts/04_model_comparison.R
+```
+
+A working CmdStan installation is required. Model fitting may take substantial time.
+
+## Limitations
+
+Managerial appointments are not random, and the data do not fully capture injuries, schedule difficulty, finances, tactics, or the circumstances leading to a change. Approximate leave-one-out diagnostics were unstable for some models, so those comparisons are treated as exploratory. The findings should not be interpreted causally.
+
+## Tools
+
+R, `brms`, Stan, `cmdstanr`, `posterior`, `loo`, and `renv`.
